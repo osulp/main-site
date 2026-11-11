@@ -3,7 +3,7 @@ description: 'OSU Theme of the future'
 core_version_requirement: ^10 || ^11
 type: theme
 dependencies:
-version: '1.3.3'
+version: '1.5.4'
 base theme: stable9
 logo: logo.svg
 screenshot: madrone.png
@@ -20,12 +20,18 @@ regions:
   page_bottom: Page Bottom
   pre_footer: Full width above the Footer
   footer: Footer
+  tb_megamenu_blocks: Mega Menu Blocks (Hidden)
 regions_hidden:
   - header
 ckeditor_stylesheets:
   - dist/madrone.css
+# Will work on adding a custom cke5 stylesheet in the future.
+ckeditor5-stylesheets:
+  - dist/madrone-ckeditor-styles.css
+  - https://cdn.icomoon.io/155267/OregonStateBrandIcons/style-cf.css?8rsof6
 libraries:
   - madrone/fonts
+  - madrone/osu_icons
   - madrone/bootstrap
   - madrone/global-styling
   - core/drupal.message

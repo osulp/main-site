@@ -20,7 +20,7 @@
     width: 100%;
   }
 
-  .form-radios > div {
+  .form-radios>div {
     width: initial;
   }
 }
@@ -48,7 +48,7 @@
     width: 100%;
   }
 
-  .form-radios > div {
+  .form-radios>div {
     width: initial;
   }
 
@@ -78,39 +78,126 @@
 }
 
 // Thicken resizable mouse grabber for Off Canvas Dialog - DRUP8-1036.
+// Changes the color of the resizer to make it more noticeable.
+// Increased the width of the resizer and made the background transparent for ease of use.
 .ui-dialog .ui-resizable-w {
-  background-color: #727579;
+  background-color: transparent;
   left: 0;
-  width: 5px;
+  width: 2rem;
+  border-left: 3px solid rgb(65 165 255);
+
+
+  &::before {
+    background-color: rgb(65 165 255);
+    transition: transform .2s ease-in;
+    display: block;
+    width: 16px;
+  }
+
+  &::after {
+    border-left-color: #212529;
+    border-right-color: #212529;
+    left: 5px
+  }
+
+  &:hover,
+  &:focus-within {
+    &::before {
+      transform: scale(1.05);
+    }
+  }
 }
 
 #drupal-modal .form-item {
   width: initial !important;
 }
 
+// The UI Icons modal in LB has terrible UX.
+// This grows the modal when you search so that you can more easily see the results.
+.ui-icons-widget-modal {
+  #drupal-modal {
+    min-height: fit-content !important;
+    transition: min-height 150ms ease-in;
+
+    &:has(.ui-menu-item) {
+      min-height: 40vh !important;
+    }
+
+    details[data-drupal-selector="edit-icon-icon-settings"] select,
+    input[data-drupal-selector="edit-icon-icon-settings-font-awesome-alt"] {
+      margin: 0 !important;
+      padding: 5px 10px !important;
+
+    }
+
+    details[data-drupal-selector="edit-icon-icon-settings"] .form-item {
+      padding-bottom: 10px;
+    }
+
+    details[data-drupal-selector="edit-icon-icon-settings"] .form-label {
+      margin-bottom: 0 !important;
+    }
+  }
+
+  // Fixes the icon preview from being offset with extra padding.
+  .ui-icons-input-wrapper {
+    align-items: center;
+
+    .ui-icons-preview.form-item {
+      border: none;
+    }
+  }
+
+  // Adds a missing x to the close button.
+  .ui-dialog-titlebar-close::before,
+  .ui-dialog-titlebar-close::after {
+    content: '';
+    position: absolute;
+    top: 53%;
+    left: 53%;
+    width: 13px;
+    /* Length of the line */
+    height: 2px;
+    /* Thickness of the line */
+    background-color: #212529;
+  }
+
+  /* Rotate the first line 45 degrees */
+  .ui-dialog-titlebar-close::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  /* Rotate the second line -45 degrees to cross it */
+  .ui-dialog-titlebar-close::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+}
+
 .node-layout-builder-form {
   @extend .container;
 }
 
-// The row class has negative margins. Adding margin 0 inline to the layout builder section row stops the
-// content from overflowing.
-
-.w-100,
-.container-fluid {
-  & > .row.layout-builder__layout {
+// From Bootstraps documentation about Edge-to-edge design removing the .container
+// and the .container-fluid classes with a decending row class reequire the
+// removal of the inline margin to remove the overflow.
+// See https://getbootstrap.com/docs/5.3/layout/gutters/#no-gutters
+.w-100 {
+  &>.row.layout-builder__layout {
     margin-inline: 0;
   }
 }
 
-.container-fluid > .row.layout-builder__layout {
-  padding-inline: 1rem;
-  @media screen and (min-width: 768px) {
-    padding-inline: 2rem;
-  }
-  @media screen and (min-width: 992px) {
-    padding-inline: 3rem;
-  }
-}
+// Removed this for now as we might want to re-evaluate the paddings on
+// the Bootstrap Layout Builder Full container type is used.
+//.container-fluid > .row.layout-builder__layout {
+//  padding-inline: 1rem;
+//  @media screen and (min-width: 768px) {
+//    padding-inline: 2rem;
+//  }
+//  @media screen and (min-width: 992px) {
+//    padding-inline: 3rem;
+//  }
+//}
 
 // Adding an X to a few buttons that are missed in themeing. Might need to remove in the future.
 .editor-link-dialog,
@@ -119,6 +206,17 @@
     content: 'X';
     position: relative;
     top: -0.55rem;
+  }
+}
+
+// Fix for CLS for background videos
+.background-local-video {
+  @for $i from 1 through 8 {
+    $h: $i * 100;
+
+    &:has(.osu-min-h-#{$h}) {
+      min-height: #{$h}px;
+    }
   }
 }
 
@@ -132,9 +230,11 @@ button.video-content__controls {
 
 // Make it so the video doesn't render on mobile if there is also a bg image.
 .bg-video.bg-image.background-local-video {
+
   & video,
   button.video-content__controls {
     display: none;
+
     @media screen and (min-width: 768px) {
       display: initial;
     }
@@ -144,25 +244,34 @@ button.video-content__controls {
 // Make the columns truly "stretch" when placing blocks.
 .osu-align-items-stretch {
   &.layout-builder__layout {
-    > div[class*=col] {
+    >div[class*=col] {
       display: flex;
       flex-direction: column;
 
-      > div[class*="block-"] {
+      >div[class*="block-"] {
         display: flex;
         flex: 1 0 auto;
         flex-direction: column;
 
-        > div.block__content {
+        >div.block__content {
           display: flex;
           flex: 1 0 auto;
           flex-direction: column;
 
-          > div {
+          >div {
             flex: 1 0 auto;
           }
         }
       }
     }
   }
+}
+
+// Fix <hr> in Layout Builder sidebar. With the CK reset in Core, they don't appear at all.
+// While the theme code sets an hr with a border-top, the #drupal-off-canvas injects a height
+// and a border property after this code loads that overrides if we match the theme code.
+
+hr {
+  border-top: 1px solid #423e3c !important;
+  height: 1px !important;
 }

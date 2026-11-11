@@ -5,6 +5,8 @@
 }
 
 .madrone-primary-menu > .block-superfish {
+  // Mobile only toggle that displays Main Navigation text and triggers expansion
+  // of main menu
   .sf-accordion-toggle {
     display: flex;
     flex-direction: column;
@@ -81,16 +83,18 @@
             }
           }
 
-          // chevron top level
-          & > a::after,
-          & > span::after {
-            color: $neutral-700;
-            content: '\2000\f078';
-            display: inline-block;
-            font-family: 'Font Awesome 6 Free', 'Font Awesome 5 Free';
-            font-size: 12px;
-            font-weight: 900;
-            letter-spacing: normal;
+          &:not(.sf-no-children) {
+            // chevron top level
+            & > a::after,
+            & > span::after {
+              color: $neutral-700;
+              content: '\2000\f078';
+              display: inline-block;
+              font-family: 'Font Awesome 6 Free', 'Font Awesome 5 Free';
+              font-size: 12px;
+              font-weight: 900;
+              letter-spacing: normal;
+            }
           }
 
           // Push menu down on first child ul.

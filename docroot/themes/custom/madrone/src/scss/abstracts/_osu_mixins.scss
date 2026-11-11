@@ -1,3 +1,5 @@
+@import '../../../node_modules/bootstrap/scss/variables';
+@import '../abstracts/osu_variables';
 // Custom Mixins
 
 // Mixin to create `.osu-bg-before-dark-to-` classes with different direction, degree, and color.
@@ -7,8 +9,27 @@
 // @param $fromColor The from color of all gradient overlays
 @mixin osu-bg-before-dark-to($direction, $degree, $fromColor) {
   .osu-bg-before-dark-to-#{$direction} {
-    --osu-bg-overaly-from-color: #{$fromColor};
-    --osu-bg-overaly-to-color: transparent;
-    --osu-bg-overlay-deg: #{$degree};
+      --osu-bg-overlay-from-color: #{$fromColor};
+      --osu-bg-overlay-to-color: #{$fromColor};
+      --osu-bg-overlay-deg: #{$degree};
+    }
+  @include media-breakpoint-up(md) {
+    .osu-bg-before-dark-to-#{$direction} {
+      --osu-bg-overlay-from-color: #{$fromColor};
+      --osu-bg-overlay-to-color: transparent !important;
+      --osu-bg-overlay-deg: #{$degree};
+    }
   }
 }
+
+// Font Family Mixin
+@mixin osu-font-face($name, $path, $weight: 400, $style: normal) {
+  @font-face {
+    font-family: "#{$name}";
+    src: url("../fonts/#{$path}.woff") format("woff"),
+    url("../fonts/#{$path}.woff2") format("woff2");
+    font-weight: $weight;
+    font-style: $style;
+  }
+}
+

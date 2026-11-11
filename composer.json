@@ -668,7 +668,7 @@
         "oomphinc/composer-installers-extender": "^2.0",
         "osu-wams/admissions_articulations": "^1.0",
         "osu-wams/live_feeds": "^2.0",
-        "osu-wams/madrone": "^1.0",
+        "osu-wams/madrone": "1.5.4",
         "osu-wams/osu_block_types": "^1.0",
         "osu-wams/osu_bootstrap_layout_builder": "^1.0",
         "osu-wams/osu_ckeditor_plugins": "^1.0",

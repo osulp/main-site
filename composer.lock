@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1e5d9260305537861eca5cfbb514a930",
+    "content-hash": "eef757d83d0fdbb5d1b5b0343b7f011d",
     "packages": [
         {
             "name": "acquia/memcache-settings",
@@ -18243,24 +18243,27 @@
         },
         {
             "name": "osu-wams/madrone",
-            "version": "1.3.3",
+            "version": "1.5.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/osu-wams/madrone.git",
-                "reference": "b9af83d32f695a082dc8188a9112dde6cef53a5b"
+                "reference": "f7252c5ce34b79468206d81bdf7db2bf7afe6328"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/osu-wams/madrone/zipball/b9af83d32f695a082dc8188a9112dde6cef53a5b",
-                "reference": "b9af83d32f695a082dc8188a9112dde6cef53a5b",
+                "url": "https://api.github.com/repos/osu-wams/madrone/zipball/f7252c5ce34b79468206d81bdf7db2bf7afe6328",
+                "reference": "f7252c5ce34b79468206d81bdf7db2bf7afe6328",
                 "shasum": ""
             },
             "require-dev": {
                 "brainmaestro/composer-git-hooks": "^2.8",
-                "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
-                "drupal/coder": "^8.3",
-                "friendsoftwig/twigcs": "^6.2",
-                "squizlabs/php_codesniffer": "^3.5"
+                "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
+                "drupal/coder": "^9.0",
+                "drupol/phpcsfixer-configs-drupal": "^2.2",
+                "friendsofphp/php-cs-fixer": "^3.95",
+                "friendsoftwig/twigcs": "^6.6",
+                "squizlabs/php_codesniffer": "^4.0",
+                "vincentlanglet/twig-cs-fixer": "^4.0"
             },
             "type": "drupal-custom-theme",
             "extra": {
@@ -18272,7 +18275,7 @@
                         ]
                     },
                     "pre-push": [
-                        "vendor/bin/twigcs --twig-version=1",
+                        "vendor/bin/twigcs --twig-version=2",
                         "vendor/bin/phpcs -n"
                     ],
                     "pre-commit": [
@@ -18284,23 +18287,20 @@
                 }
             },
             "scripts": {
-                "cs": [
-                    "phpcs"
-                ],
                 "cs-checkstyle": [
                     "phpcs -q --report=checkstyle"
                 ],
                 "phpcs": [
                     "phpcs"
                 ],
-                "cbf": [
-                    "phpcbf"
-                ],
                 "phpcbf": [
                     "phpcbf"
                 ],
                 "twigcs": [
-                    "twigcs"
+                    "twig-cs-fixer lint -c .twig-cs-fixer.php"
+                ],
+                "twigcs-fix": [
+                    "twig-cs-fixer lint -c .twig-cs-fixer.php --fix"
                 ],
                 "post-install-cmd": [
                     "vendor/bin/cghooks add"
@@ -18320,10 +18320,10 @@
             ],
             "description": "Drupal Theme for OSU",
             "support": {
-                "source": "https://github.com/osu-wams/madrone/tree/1.3.3",
+                "source": "https://github.com/osu-wams/madrone/tree/1.5.4",
                 "issues": "https://github.com/osu-wams/madrone/issues"
             },
-            "time": "2024-11-20T22:12:40+00:00"
+            "time": "2026-10-27T22:56:08+00:00"
         },
         {
             "name": "osu-wams/osu_block_types",
