@@ -24,6 +24,7 @@ WORKDIR /var/www/html
 COPY --from=production /var/www/html /var/www/html
 ARG GITHUB_TOKEN=${GITHUB_TOKEN}
 RUN composer config --global github-oauth.github.com ${GITHUB_TOKEN} \
+  && composer require osulp/osulp-drupal-subtheme:dev-main#6d769fc2a4eac514d774e5778b72415e8b88c435 \
   && composer install -o
 ARG GITHUB_TOKEN=
 ENTRYPOINT [ "docker-wams-entry" ]
