@@ -11,6 +11,12 @@ else
   echo "Finished setting up Theme Development Settings."
 fi
 
+if [ "${DRUPAL_ENVIRONMENT}" = "staging" ]; then
+  echo "Running in Staging Mode"
+  echo "Setting theme to staging branch"
+  composer require osulp/osulp-drupal-subtheme:dev-staging && drush cr &
+fi
+
 # Copy our static image files into the docroot
 mkdir -p /var/www/html/docroot/images
 cp /var/www/html/images/* /var/www/html/docroot/images
