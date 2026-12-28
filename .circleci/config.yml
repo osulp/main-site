@@ -10,7 +10,7 @@ jobs:
       DOCKER_PASSWORD: admin
     steps:
       - checkout
-      - setup_remote_docker:
+      - setup_remote_docker
       - run:
           name: Generate deployed version
           command: |
