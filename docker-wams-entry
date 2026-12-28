@@ -2,7 +2,7 @@
 set -e
 if [ -z "${DRUPAL_THEME_DEVEL}" ]; then
   echo "Running in Production Mode"
-  composer update osulp/osulp-drupal-subtheme && drush cr &
+  composer update osulp/osulp-drupal-subtheme || echo "Failed to update theme" && drush cr &
 else
   cp /var/www/html/docroot/sites/default/default.services.yml /var/www/html/docroot/sites/default/services.yml
   sed -i 's/debug\:\ false/debug\:\ true/' /var/www/html/docroot/sites/default/services.yml
@@ -14,7 +14,7 @@ fi
 if [ "${DRUPAL_ENVIRONMENT}" = "staging" ]; then
   echo "Running in Staging Mode"
   echo "Setting theme to staging branch"
-  composer require osulp/osulp-drupal-subtheme:dev-staging && drush cr &
+  composer require osulp/osulp-drupal-subtheme:dev-staging || echo "Failed to require staging theme" && drush cr &
 fi
 
 # Copy our static image files into the docroot

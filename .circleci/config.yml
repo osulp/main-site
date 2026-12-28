@@ -1,53 +1,65 @@
 version: 2.1
+
 orbs:
-  docker: circleci/docker@2.8.2
+  docker: circleci/docker@4.0.2
+
 jobs:
   build_and_push:
     executor:
-      name: "docker/docker"
+      name: docker/docker
     environment:
       DOCKER_LOGIN: admin
       DOCKER_PASSWORD: admin
     steps:
       - checkout
-      - setup_remote_docker:
-          docker_layer_caching: true
+      - setup_remote_docker
       - run:
           name: Generate deployed version
           command: |
             mkdir -p /tmp/workspace
-            export APP_VERSION=$(cat composer.lock | grep -A1 \"drupal/core\" | grep \"version\" | cut -d ':' -f 2 | sed "s/[\", ]//g")
-            export DATETIME=$(date "+%Y%m%d%H%M")
-            export GIT_SHORT_HASH=$(git rev-parse --short HEAD)
-            export GIT_BRANCH_NAME=$(git rev-parse --abbrev-ref HEAD | sed -e 's/\//-/g' | sed -e 's/_/-/g')
-            echo "export GIT_BRANCH_NAME=$GIT_BRANCH_NAME" >> /tmp/workspace/env-vars
-            echo export TAG="${GIT_BRANCH_NAME}-$DATETIME-${APP_VERSION}-${GIT_SHORT_HASH}" >> /tmp/workspace/env-vars
-            cat /tmp/workspace/env-vars >> $BASH_ENV
+            APP_VERSION=$(grep -A1 '"drupal/core"' composer.lock | grep '"version"' | cut -d ':' -f 2 | sed "s/[\", ]//g")
+            DATETIME=$(date "+%Y%m%d%H%M")
+            GIT_SHORT_HASH=$(git rev-parse --short HEAD)
+            GIT_BRANCH_NAME=$(git rev-parse --abbrev-ref HEAD | sed -e 's/\//-/g' | sed -e 's/_/-/g')
+            echo "export GIT_BRANCH_NAME=\"${GIT_BRANCH_NAME}\"" >> /tmp/workspace/env-vars
+            echo "export TAG=\"${GIT_BRANCH_NAME}-${DATETIME}-${APP_VERSION}-${GIT_SHORT_HASH}\"" >> /tmp/workspace/env-vars
+            cat /tmp/workspace/env-vars >> "$BASH_ENV"
       - docker/check:
           registry: registry.library.oregonstate.edu
-      - docker/pull:
-          images: registry.library.oregonstate.edu/osulp_library:main-staging-latest, registry.library.oregonstate.edu/osulp_library:main-latest
-          ignore-docker-pull-error: true
       - docker/build:
+          step_name: Docker build (production)
           registry: registry.library.oregonstate.edu
           image: osulp_library
-          extra_build_args: "--target=production --build-arg=GITHUB_TOKEN=${GITHUB_TOKEN}"
-          tag: $TAG,${GIT_BRANCH_NAME}-latest
-          cache_from: registry.library.oregonstate.edu/osulp_library:main-latest
+          use_buildkit: true
+          extra_build_args: "--target=production --secret id=GITHUB_TOKEN"
+          tag: "${TAG},${GIT_BRANCH_NAME}-latest"
+          cache_from: |
+            type=registry,ref=registry.library.oregonstate.edu/osulp_library:${GIT_BRANCH_NAME}-cache
+            type=registry,ref=registry.library.oregonstate.edu/osulp_library:main-cache
+          cache_to: "type=registry,ref=registry.library.oregonstate.edu/osulp_library:${GIT_BRANCH_NAME}-cache,mode=max"
+      - run:
+          name: Remove temporary buildx cache builder
+          command: docker buildx rm cache
       - docker/build:
+          step_name: Docker build (development)
           registry: registry.library.oregonstate.edu
           image: osulp_library
-          extra_build_args: "--target=development --build-arg=GITHUB_TOKEN=${GITHUB_TOKEN}"
-          tag: ${TAG}-staging,${GIT_BRANCH_NAME}-staging-latest
-          cache_from: registry.library.oregonstate.edu/osulp_library:main-staging-latest
+          use_buildkit: true
+          extra_build_args: "--target=development --secret id=GITHUB_TOKEN"
+          tag: "${TAG}-staging,${GIT_BRANCH_NAME}-staging-latest"
+          cache_from: |
+            type=registry,ref=registry.library.oregonstate.edu/osulp_library:${GIT_BRANCH_NAME}-staging-cache
+            type=registry,ref=registry.library.oregonstate.edu/osulp_library:main-staging-cache
+          cache_to: "type=registry,ref=registry.library.oregonstate.edu/osulp_library:${GIT_BRANCH_NAME}-staging-cache,mode=max"
       - docker/push:
           registry: registry.library.oregonstate.edu
           image: osulp_library
-          tag: $TAG,${GIT_BRANCH_NAME}-latest,${TAG}-staging,${GIT_BRANCH_NAME}-staging-latest
+          tag: "${TAG},${GIT_BRANCH_NAME}-latest,${TAG}-staging,${GIT_BRANCH_NAME}-staging-latest"
       - persist_to_workspace:
           root: /tmp/workspace
           paths:
             - env-vars
+
 workflows:
   ci:
     jobs:
