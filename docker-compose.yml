@@ -16,8 +16,8 @@ services:
     build:
       context: .
       target: development
-      args:
-        GITHUB_TOKEN: ${GITHUB_TOKEN}
+      secrets:
+        - GITHUB_TOKEN
     platform: linux/amd64
     depends_on:
     - mariadb
@@ -70,3 +70,7 @@ services:
 volumes:
   solr:
   mariadb:
+
+secrets:
+  github_token:
+    environment: "GITHUB_TOKEN"
