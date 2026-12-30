@@ -31,7 +31,7 @@ jobs:
           registry: registry.library.oregonstate.edu
           image: osulp_library
           use_buildkit: true
-          extra_build_args: "--target=production --secret id=GITHUB_TOKEN"
+          extra_build_args: "--target=production --secret id=GITHUB_TOKEN,env=GITHUB_TOKEN"
           tag: "${TAG},${GIT_BRANCH_NAME}-latest"
           cache_from: |
             type=registry,ref=registry.library.oregonstate.edu/osulp_library:${GIT_BRANCH_NAME}-cache
@@ -45,7 +45,7 @@ jobs:
           registry: registry.library.oregonstate.edu
           image: osulp_library
           use_buildkit: true
-          extra_build_args: "--target=development --secret id=GITHUB_TOKEN"
+          extra_build_args: "--target=development --secret id=GITHUB_TOKEN,env=GITHUB_TOKEN"
           tag: "${TAG}-staging,${GIT_BRANCH_NAME}-staging-latest"
           cache_from: |
             type=registry,ref=registry.library.oregonstate.edu/osulp_library:${GIT_BRANCH_NAME}-staging-cache
