@@ -266,7 +266,7 @@ $databases['default']['default'] = [
  * directory in the public files path. The setting below allows you to set
  * its location.
  */
-# $settings['config_sync_directory'] = '/directory/outside/webroot';
+$settings['config_sync_directory'] = getenv('CONFIG_SYNC_FILE_PATH') ?: '/var/www/config/sync';
 
 /**
  * Settings:
