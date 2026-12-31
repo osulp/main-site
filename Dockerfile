@@ -7,8 +7,9 @@ ENV PATH="$PATH:/var/www/html/vendor/bin"
 WORKDIR /var/www/html
 
 # Create writable directories as root so this layer caches permanently
-RUN mkdir -p /var/www/html/docroot/sites/default/files /var/www/files-private \
-  && chown -R www-data:www-data /var/www/html /var/www/files-private
+RUN mkdir -p /var/www/html/docroot/sites/default/files /var/www/files-private /var/www/config/sync \
+  && chown -R www-data:www-data /var/www/html /var/www/files-private /var/www/config/sync \
+  && chmod 700 /var/www/config/sync
 
 USER www-data
 

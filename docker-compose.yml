@@ -72,5 +72,5 @@ volumes:
   mariadb:
 
 secrets:
-  github_token:
+  GITHUB_TOKEN:
     environment: "GITHUB_TOKEN"
