@@ -31,23 +31,23 @@ jobs:
           registry: registry.library.oregonstate.edu
           image: osulp_library
           use_buildkit: true
-          extra_build_args: "--target=production --secret id=GITHUB_TOKEN,env=GITHUB_TOKEN"
+          extra_build_args: "--target=production --secret=id=GITHUB_TOKEN,env=GITHUB_TOKEN"
           tag: "${TAG},${GIT_BRANCH_NAME}-latest"
-          cache_from: |
+          cache_from: >-
             type=registry,ref=registry.library.oregonstate.edu/osulp_library:${GIT_BRANCH_NAME}-cache
             type=registry,ref=registry.library.oregonstate.edu/osulp_library:main-cache
           cache_to: "type=registry,ref=registry.library.oregonstate.edu/osulp_library:${GIT_BRANCH_NAME}-cache,mode=max"
       - run:
           name: Remove temporary buildx cache builder
-          command: docker buildx rm cache
+          command: docker buildx rm cache || true
       - docker/build:
           step_name: Docker build (development)
           registry: registry.library.oregonstate.edu
           image: osulp_library
           use_buildkit: true
-          extra_build_args: "--target=development --secret id=GITHUB_TOKEN,env=GITHUB_TOKEN"
+          extra_build_args: "--target=development --secret=id=GITHUB_TOKEN,env=GITHUB_TOKEN"
           tag: "${TAG}-staging,${GIT_BRANCH_NAME}-staging-latest"
-          cache_from: |
+          cache_from: >-
             type=registry,ref=registry.library.oregonstate.edu/osulp_library:${GIT_BRANCH_NAME}-staging-cache
             type=registry,ref=registry.library.oregonstate.edu/osulp_library:main-staging-cache
           cache_to: "type=registry,ref=registry.library.oregonstate.edu/osulp_library:${GIT_BRANCH_NAME}-staging-cache,mode=max"

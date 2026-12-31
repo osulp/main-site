@@ -18,8 +18,6 @@ COPY --chown=www-data:www-data composer.json composer.lock ./
 COPY --chown=www-data:www-data patches ./patches
 COPY --chown=www-data:www-data scripts ./scripts
 RUN --mount=type=secret,id=GITHUB_TOKEN,env=GITHUB_TOKEN \
-  --mount=type=cache,target=/tmp/composer-cache,uid=33,gid=33 \
-  COMPOSER_CACHE_DIR=/tmp/composer-cache \
   COMPOSER_AUTH="{\"github-oauth\":{\"github.com\":\"${GITHUB_TOKEN}\"}}" \
   composer install -o --no-dev --no-interaction --no-progress
 
@@ -37,6 +35,10 @@ COPY docker-wams-entry /usr/local/bin/
 ENV PATH="$PATH:/var/www/html/vendor/bin"
 WORKDIR /var/www/html
 
+RUN mkdir -p /var/www/html/docroot/sites/default/files /var/www/files-private /var/www/config/sync \
+  && chown -R www-data:www-data /var/www/html /var/www/files-private /var/www/config/sync \
+  && chmod 700 /var/www/config/sync
+
 USER www-data
 
 # 1. Reuse production vendor/ + lockfiles before copying source code
@@ -45,8 +47,6 @@ COPY --chown=www-data:www-data patches ./patches
 COPY --chown=www-data:www-data scripts ./scripts
 COPY --from=production --chown=www-data:www-data /var/www/html/vendor /var/www/html/vendor
 RUN --mount=type=secret,id=GITHUB_TOKEN,env=GITHUB_TOKEN \
-  --mount=type=cache,target=/tmp/composer-cache,uid=33,gid=33 \
-  COMPOSER_CACHE_DIR=/tmp/composer-cache \
   COMPOSER_AUTH="{\"github-oauth\":{\"github.com\":\"${GITHUB_TOKEN}\"}}" \
   composer install -o --no-interaction --no-progress
 
